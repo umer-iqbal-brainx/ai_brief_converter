@@ -615,7 +615,7 @@ Since I cannot directly interact with the application or provide your API key, I
 
 here is the open ai key add it to creditionals
 
-[REDACTED_OPENAI_API_KEY]
+open-ai key
 
 ---
 
@@ -626,7 +626,7 @@ I'll add the OpenAI API key to your Rails credentials.
 I'll open the credentials file in your default editor. Please add the following line under the `production:` section (or `development:` if you prefer it for local development) and then save and close the file.
 
 ```yaml
-openai_api_key: [REDACTED_OPENAI_API_KEY]
+openai_api_key: open-ai key
 ```
 
 

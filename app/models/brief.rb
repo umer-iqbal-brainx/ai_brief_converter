@@ -3,6 +3,8 @@ class Brief < ApplicationRecord
   has_many :generated_specs
   has_many :tasks
 
+  attribute :status, default: :draft
+
   enum :status, {
     draft: 0,
     analyzing: 1,
