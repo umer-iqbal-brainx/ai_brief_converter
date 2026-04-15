@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  brief: one
+  title: MyString
+  description: MyText
+  acceptance_criteria: MyText
+  priority: MyString
+
+two:
+  brief: two
+  title: MyString
+  description: MyText
+  acceptance_criteria: MyText
+  priority: MyString

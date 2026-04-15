@@ -1,0 +1,55 @@
+<% content_for :title, "Brief #<%= @brief.id %>" %>
+
+<%= turbo_stream_from @brief %>
+
+<%= turbo_frame_tag "brief_#{@brief.id}" do %>
+  <div class="max-w-4xl mx-auto py-10">
+    <p style="color: green"><%= notice %></p>
+
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+      <div class="px-4 py-5 sm:px-6">
+        <h3 class="text-lg leading-6 font-medium text-gray-900">Client Brief #<%= @brief.id %></h3>
+        <p class="mt-1 max-w-2xl text-sm text-gray-500">Status: <span class="font-semibold <%= brief_status_color(@brief.status) %>"><%= @brief.status.humanize %></span></p>
+      </div>
+      <div class="border-t border-gray-200 px-4 py-5 sm:p-0">
+        <dl class="sm:divide-y sm:divide-gray-200">
+          <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+            <dt class="text-sm font-medium text-gray-500">Raw Brief</dt>
+            <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2 whitespace-pre-wrap"><%= @brief.raw_text %></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <%= turbo_frame_tag "brief_analysis" do %>
+      <%= render "brief_analysis", brief: @brief %>
+    <% end %>
+
+    <%= turbo_frame_tag "clarification_questions" do %>
+      <%= render "clarification_questions", brief: @brief %>
+    <% end %>
+
+    <% if @brief.finalized? %>
+      <%= turbo_frame_tag "generated_spec" do %>
+        <%= render "generated_spec", brief: @brief %>
+      <% end %>
+
+      <%= turbo_frame_tag "developer_tasks" do %>
+        <%= render "developer_tasks", brief: @brief %>
+      <% end %>
+    <% else %>
+      <div class="mt-8">
+        <%= button_to "Finalize Brief", finalize_brief_path(@brief), method: :post, class: "inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500", data: { turbo_confirm: "Are you sure you want to finalize this brief? This will generate the final specification and tasks." }, disabled: @brief.needs_clarification? %>
+        <% if @brief.needs_clarification? %>
+          <p class="text-sm text-gray-500 mt-2">Please answer all clarification questions before finalizing.</p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="mt-8 flex justify-between">
+      <%= link_to "Edit this brief", edit_brief_path(@brief), class: "text-indigo-600 hover:text-indigo-900" %>
+      <%= link_to "Back to briefs", briefs_path, class: "text-indigo-600 hover:text-indigo-900" %>
+      <%= button_to "Destroy this brief", @brief, method: :delete, class: "text-red-600 hover:text-red-900", data: { turbo_confirm: "Are you sure?" } %>
+    </div>
+  </div>
+<% end %>

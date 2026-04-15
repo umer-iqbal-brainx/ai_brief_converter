@@ -1,0 +1,71 @@
+<div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+  <div class="px-4 py-5 sm:px-6">
+    <h3 class="text-lg leading-6 font-medium text-gray-900">AI Analysis</h3>
+  </div>
+  <div class="border-t border-gray-200 px-4 py-5 sm:p-0">
+    <dl class="sm:divide-y sm:divide-gray-200">
+      <%# Placeholder for actual AI analysis data %>
+      <% analysis_data = brief.ai_analysis_results # This method will be implemented later %>
+
+      <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+        <dt class="text-sm font-medium text-gray-500">Features</dt>
+        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+          <% if analysis_data && analysis_data[:features].present? %>
+            <ul class="list-disc pl-5 space-y-1">
+              <% analysis_data[:features].each do |feature| %>
+                <li><%= feature %></li>
+              <% end %>
+            </ul>
+          <% else %>
+            <p>No features identified yet.</p>
+          <% end %>
+        </dd>
+      </div>
+
+      <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+        <dt class="text-sm font-medium text-gray-500">Entities</dt>
+        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+          <% if analysis_data && analysis_data[:entities].present? %>
+            <ul class="list-disc pl-5 space-y-1">
+              <% analysis_data[:entities].each do |entity| %>
+                <li><%= entity %></li>
+              <% end %>
+            </ul>
+          <% else %>
+            <p>No entities identified yet.</p>
+          <% end %>
+        </dd>
+      </div>
+
+      <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+        <dt class="text-sm font-medium text-gray-500">Missing Information</dt>
+        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+          <% if analysis_data && analysis_data[:missing_information].present? %>
+            <ul class="list-disc pl-5 space-y-1">
+              <% analysis_data[:missing_information].each do |info| %>
+                <li><%= info %></li>
+              <% end %>
+            </ul>
+          <% else %>
+            <p>No missing information identified yet.</p>
+          <% end %>
+        </dd>
+      </div>
+
+      <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+        <dt class="text-sm font-medium text-gray-500">Ambiguities</dt>
+        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+          <% if analysis_data && analysis_data[:ambiguities].present? %>
+            <ul class="list-disc pl-5 space-y-1">
+              <% analysis_data[:ambiguities].each do |ambiguity| %>
+                <li><%= ambiguity %></li>
+              <% end %>
+            </ul>
+          <% else %>
+            <p>No ambiguities identified yet.</p>
+          <% end %>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</div>

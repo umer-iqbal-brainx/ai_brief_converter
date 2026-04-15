@@ -1,0 +1,13 @@
+<% content_for :title, "New brief" %>
+
+<div class="max-w-3xl mx-auto py-10">
+  <h1 class="text-3xl font-bold text-gray-900">Submit New Client Brief</h1>
+
+  <div class="mt-8">
+    <%= render "form", brief: @brief %>
+  </div>
+
+  <div class="mt-6">
+    <%= link_to "Back to briefs", briefs_path, class: "text-indigo-600 hover:text-indigo-900" %>
+  </div>
+</div>
